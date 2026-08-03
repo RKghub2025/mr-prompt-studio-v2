@@ -14,6 +14,7 @@ import LearningPathsDashboard from "../components/LearningPathsDashboard";
 import FrameworkExplorerDashboard from "../components/FrameworkExplorerDashboard";
 import TechniqueExplorerDashboard from "../components/TechniqueExplorerDashboard";
 import PracticeModeDashboard from "../components/PracticeModeDashboard";
+import LearningChallengesDashboard from "../components/LearningChallengesDashboard";
 
 import useLearning from "../hooks/useLearning";
 
@@ -32,6 +33,8 @@ function LearningHubContent() {
 
     completedLessons,
     completeLesson,
+    completedChallenges,
+    completeChallenge,
 
     readingProgress,
 
@@ -39,6 +42,7 @@ function LearningHubContent() {
     openLessonWorkspace,
     openPathsWorkspace,
     openFrameworksWorkspace,
+    openChallengesWorkspace,
     openTechniquesWorkspace,
     openPracticeWorkspace,
 
@@ -109,6 +113,17 @@ function LearningHubContent() {
           </button>
 
           <button
+            onClick={openChallengesWorkspace}
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+              viewMode === "challenges"
+                ? "bg-blue-600 text-white"
+                : "text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            Learning Challenges
+          </button>
+
+          <button
             onClick={openFrameworksWorkspace}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
               viewMode === "frameworks"
@@ -148,6 +163,12 @@ function LearningHubContent() {
         <PracticeModeDashboard
           chapter={currentChapter}
           onOpenLessonWorkspace={openLessonWorkspace}
+        />
+      ) : viewMode === "challenges" ? (
+        <LearningChallengesDashboard
+          course={course}
+          completedChallenges={completedChallenges}
+          onCompleteChallenge={completeChallenge}
         />
       ) : (
         <>

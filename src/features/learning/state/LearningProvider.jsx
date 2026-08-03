@@ -55,6 +55,10 @@ export default function LearningProvider({ children }) {
     useState(
       saved.completedLessons ?? []
     );
+  const [completedChallenges, setCompletedChallenges] =
+    useState(
+      saved.completedChallenges ?? []
+    );
 
   useEffect(() => {
     localStorage.setItem(
@@ -67,6 +71,7 @@ export default function LearningProvider({ children }) {
         bookmarks,
         favorites,
         completedLessons,
+        completedChallenges,
       })
     );
   }, [
@@ -77,6 +82,7 @@ export default function LearningProvider({ children }) {
     bookmarks,
     favorites,
     completedLessons,
+    completedChallenges,
   ]);
 
   function toggleBookmark(id) {
@@ -97,6 +103,14 @@ export default function LearningProvider({ children }) {
 
   function completeLesson(id) {
     setCompletedLessons((previous) =>
+      previous.includes(id)
+        ? previous
+        : [...previous, id]
+    );
+  }
+
+  function completeChallenge(id) {
+    setCompletedChallenges((previous) =>
       previous.includes(id)
         ? previous
         : [...previous, id]
@@ -132,6 +146,9 @@ export default function LearningProvider({ children }) {
 
       completedLessons,
       completeLesson,
+
+      completedChallenges,
+      completeChallenge,
     }),
     [
       loading,
@@ -147,6 +164,7 @@ export default function LearningProvider({ children }) {
       bookmarks,
       favorites,
       completedLessons,
+      completedChallenges,
     ]
   );
 

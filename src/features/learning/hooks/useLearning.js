@@ -30,6 +30,9 @@ export default function useLearning() {
 
     completedLessons,
     completeLesson,
+
+    completedChallenges,
+    completeChallenge,
   } = useLearningContext();
 
   const currentChapter =
@@ -62,7 +65,9 @@ export default function useLearning() {
   function openPathsWorkspace() {
     setViewMode("paths");
   }
-
+  function openChallengesWorkspace() {
+    setViewMode("challenges");
+  }
   function openFrameworksWorkspace() {
     setViewMode("frameworks");
   }
@@ -113,6 +118,7 @@ export default function useLearning() {
     viewMode,
     openLessonWorkspace,
     openPathsWorkspace,
+    openChallengesWorkspace,
     openFrameworksWorkspace,
     openTechniquesWorkspace,
     openPracticeWorkspace,
@@ -132,6 +138,9 @@ export default function useLearning() {
 
     completedLessons,
     completeLesson,
+
+    completedChallenges,
+    completeChallenge,
 
     readingProgress,
   };
