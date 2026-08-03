@@ -1,4 +1,5 @@
 import EnterpriseScoreCard from "../components/EnterpriseScoreCard";
+import PromptEvolutionDashboard from "../components/PromptEvolutionDashboard";
 import PromptHealthIndicator from "../components/PromptHealthIndicator";
 import ConfidenceMeter from "../components/ConfidenceMeter";
 import FrameworkReason from "../components/FrameworkReason";
@@ -61,6 +62,12 @@ export default function AnalysisPanel() {
 
   return (
     <div className="space-y-6">
+      <PromptEvolutionDashboard
+        evaluation={studio.evaluation}
+        versions={studio.versions}
+        currentPrompt={studio.prompt}
+      />
+
       {comparison ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-700">

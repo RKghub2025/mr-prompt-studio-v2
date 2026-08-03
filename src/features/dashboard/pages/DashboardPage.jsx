@@ -10,6 +10,8 @@ export default function DashboardPage() {
       <PageHeader
         title="Dashboard"
         description="Welcome to Mr. Prompt Studio - Enterprise Prompt Engineering Platform"
+        breadcrumbs={[{ label: "Home" }, { label: "Dashboard" }]}
+        actions={<span className="text-sm text-slate-500">Press <strong>Ctrl+K</strong> to search</span>}
       />
 
       <WelcomeBanner />

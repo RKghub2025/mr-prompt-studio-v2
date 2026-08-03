@@ -19,9 +19,9 @@ export default function VersionTimeline({
 
           <VersionCard
             version={version}
-            isCompareSelected={compareSelection.includes(
-              version.id
-            )}
+            isCompareSelected={Array.isArray(compareSelection)
+              ? compareSelection.includes(version.id)
+              : compareSelection === version.id}
             onRestore={onRestore}
             onDelete={onDelete}
             onComment={onComment}

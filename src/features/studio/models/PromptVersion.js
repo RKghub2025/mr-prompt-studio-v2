@@ -35,6 +35,18 @@ export default class PromptVersion {
     this.action =
       data.action?.trim() || "Save";
     this.comment = data.comment?.trim() || "";
+    this.score =
+      data.score !== undefined && data.score !== null
+        ? Number(data.score)
+        : null;
+    this.framework = data.framework ?? null;
+    this.improvementSummary = Array.isArray(
+      data.improvementSummary
+    )
+      ? data.improvementSummary
+      : data.improvementSummary
+      ? [data.improvementSummary]
+      : [];
     this.timestamp =
       data.timestamp ??
       data.createdAt ??

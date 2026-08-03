@@ -54,9 +54,18 @@ export default function VersionCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-xs text-slate-500">
+          <div className="grid gap-2 sm:grid-cols-3 text-xs text-slate-500">
             <span>{version.wordCount} words</span>
-            <span>{version.characterCount} characters</span>
+            <span>{version.characterCount} chars</span>
+            {version.score !== null ? (
+              <span>Score: {version.score}</span>
+            ) : null}
+          </div>
+
+          <div className="grid gap-2 sm:grid-cols-2 text-xs text-slate-500">
+            {version.framework ? (
+              <span>Framework: {version.framework}</span>
+            ) : null}
             {hasSourceSnapshot ? (
               <span>Source prompt captured</span>
             ) : null}

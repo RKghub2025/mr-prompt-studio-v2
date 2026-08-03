@@ -11,6 +11,8 @@ export default function PromptStudio() {
         <PageHeader
           title="Prompt Studio"
           description="Enterprise Prompt Engineering Platform"
+          breadcrumbs={[{ label: "Home" }, { label: "Prompt Studio" }]}
+          actions={<span className="text-sm text-slate-500">Press <strong>Ctrl+K</strong> to search</span>}
         />
 
         <PromptWorkbench />

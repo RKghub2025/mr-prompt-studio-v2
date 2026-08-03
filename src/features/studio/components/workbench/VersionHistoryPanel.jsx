@@ -24,7 +24,7 @@ export default function VersionHistoryPanel({
   onCompareVersions,
 }) {
   const [compareSelection, setCompareSelection] =
-    useState([]);
+    useState(null);
   const [comparison, setComparison] =
     useState(null);
   const [commentDialog, setCommentDialog] =
@@ -36,43 +36,28 @@ export default function VersionHistoryPanel({
       currentPrompt
     );
 
-  const selectedVersions = compareSelection
-    .map((id) =>
-      decoratedVersions.find(
-        (version) => version.id === id
+  const selectedVersion = compareSelection
+    ? decoratedVersions.find(
+        (version) => version.id === compareSelection
       )
-    )
-    .filter(Boolean);
+    : null;
 
   const closeCommentDialog = () => {
     setCommentDialog(createClosedDialogState());
   };
 
   const handleToggleCompare = (id) => {
-    setCompareSelection((currentSelection) => {
-      if (currentSelection.includes(id)) {
-        return currentSelection.filter(
-          (item) => item !== id
-        );
-      }
-
-      if (currentSelection.length === 2) {
-        return [currentSelection[1], id];
-      }
-
-      return [...currentSelection, id];
-    });
+    setCompareSelection((currentSelection) =>
+      currentSelection === id ? null : id
+    );
   };
 
   const handleOpenCompare = () => {
-    if (compareSelection.length !== 2) {
+    if (!compareSelection) {
       return;
     }
 
-    const result = onCompareVersions(
-      compareSelection[0],
-      compareSelection[1]
-    );
+    const result = onCompareVersions(compareSelection);
 
     if (!result) {
       return;
@@ -105,9 +90,7 @@ export default function VersionHistoryPanel({
     onDelete(id);
 
     setCompareSelection((currentSelection) =>
-      currentSelection.filter(
-        (item) => item !== id
-      )
+      currentSelection === id ? null : currentSelection
     );
   };
 
@@ -161,10 +144,10 @@ export default function VersionHistoryPanel({
 
               <button
                 onClick={handleOpenCompare}
-                disabled={compareSelection.length !== 2}
+                disabled={!compareSelection}
                 className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
               >
-                Compare Selected
+                Compare with Current
               </button>
 
               <button
@@ -178,7 +161,7 @@ export default function VersionHistoryPanel({
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
             <span>{decoratedVersions.length} stored versions</span>
-            <span>{selectedVersions.length}/2 selected for compare</span>
+            <span>{selectedVersion ? 1 : 0} selected for compare</span>
           </div>
         </div>
 

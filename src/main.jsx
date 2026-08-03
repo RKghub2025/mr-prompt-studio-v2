@@ -8,6 +8,7 @@ import "./index.css";
 import App from "./App";
 
 import AIProvider from "./features/ai/context/AIProvider";
+import WorkflowProvider from "./state/WorkflowProvider";
 
 // Knowledge Engine
 import { KnowledgeRepository } from "./features/knowledge";
@@ -19,9 +20,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <AIProvider>
-        <Toaster position="top-right" />
+        <WorkflowProvider>
+          <Toaster position="top-right" />
 
-        <App />
+          <App />
+        </WorkflowProvider>
       </AIProvider>
     </BrowserRouter>
   </React.StrictMode>

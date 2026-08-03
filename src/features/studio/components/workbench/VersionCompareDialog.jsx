@@ -1,3 +1,5 @@
+import PromptDiffViewer from "../PromptDiffViewer";
+
 const renderList = (
   title,
   items,
@@ -187,6 +189,16 @@ export default function VersionCompareDialog({
               comparison.lines.retained,
               "No shared lines found."
             )}
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <PromptDiffViewer
+              original={comparison.baseVersion.content}
+              improved={comparison.targetVersion.content}
+              comparison={comparison.sections}
+              originalLabel="Base Version"
+              improvedLabel="Target Version"
+            />
           </div>
         </div>
       </div>

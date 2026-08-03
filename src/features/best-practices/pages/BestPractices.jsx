@@ -16,6 +16,8 @@ export default function BestPractices() {
       <PageHeader
         title="Best Practices"
         description="Prompt Engineering guidance for writing clear, effective AI prompts and avoiding common mistakes."
+        breadcrumbs={[{ label: "Home" }, { label: "Best Practices" }]}
+        actions={<span className="text-sm text-slate-500">Press <strong>Ctrl+K</strong> to search</span>}
       />
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(420px,0.9fr)]">

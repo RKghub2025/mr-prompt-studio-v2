@@ -160,11 +160,25 @@ export default function usePromptStudio() {
     return entry;
   };
 
+  const buildVersionMetadata = (
+    evaluationResult
+  ) => ({
+    score:
+      evaluationResult?.score?.overall ?? null,
+    framework:
+      evaluationResult?.framework?.name ??
+      evaluationResult?.framework ??
+      null,
+    improvementSummary:
+      evaluationResult?.improvements ?? [],
+  });
+
   const saveVersionEntry = ({
     prompt: versionPrompt,
     generatedPrompt = "",
     action,
     comment = "",
+    evaluationResult = null,
   }) => {
     const storedVersions =
       PromptRepository.getVersions();
@@ -182,6 +196,11 @@ export default function usePromptStudio() {
       return null;
     }
 
+    Object.assign(
+      nextVersion,
+      buildVersionMetadata(evaluationResult)
+    );
+
     PromptRepository.addVersion(nextVersion);
     updateVersions();
 
@@ -197,6 +216,7 @@ export default function usePromptStudio() {
     versionGeneratedPrompt = "",
     versionAction,
     versionComment = "",
+    versionEvaluation = null,
     successMessage,
   }) => {
     if (typeof nextPrompt === "string") {
@@ -228,6 +248,7 @@ export default function usePromptStudio() {
           versionGeneratedPrompt,
         action: versionAction,
         comment: versionComment,
+        evaluationResult: versionEvaluation,
       });
     }
 
@@ -409,13 +430,12 @@ export default function usePromptStudio() {
         finalizeRuntimeAction({
           nextPrompt: prompt,
           improved: improvedPrompt,
-          evaluationResult:
-            evaluation ??
-            evaluatePrompt(prompt),
+          evaluationResult: evaluation,
           historyPrompt: prompt,
           versionPrompt: prompt,
           versionAction: "Save",
           versionComment: comment,
+          versionEvaluation: evaluation,
           successMessage:
             "Version Saved",
         }),
@@ -489,8 +509,6 @@ export default function usePromptStudio() {
           nextPrompt: version.content,
           improved:
             version.generatedPrompt || "",
-          evaluationResult:
-            evaluatePrompt(version.content),
           historyPrompt: version.content,
           successMessage:
             "Version Restored",
@@ -523,19 +541,44 @@ export default function usePromptStudio() {
     return updatedVersion;
   };
 
-  const compareVersions = (
-    baseVersionId,
-    targetVersionId
-  ) => {
+  const compareVersions = (versionId) => {
     const baseVersion =
-      PromptRepository.getVersion(baseVersionId);
-    const targetVersion =
-      PromptRepository.getVersion(targetVersionId);
+      PromptRepository.getVersion(versionId);
 
-    return VersionHistoryService.compareVersions(
+    if (!baseVersion) {
+      return null;
+    }
+
+    const targetVersion = {
+      id: "current",
+      versionNumber: 0,
+      content: prompt,
+      action: "Current Prompt",
+      timestamp: new Date().toISOString(),
+      score:
+        evaluation?.score?.overall ?? null,
+      framework:
+        evaluation?.framework?.name ??
+        evaluation?.framework ??
+        null,
+      improvementSummary:
+        evaluation?.improvements ?? [],
+    };
+
+    const comparison = VersionHistoryService.compareVersions(
       baseVersion,
       targetVersion
     );
+
+    if (!comparison) {
+      return null;
+    }
+
+    return {
+      ...comparison,
+      baseVersion,
+      targetVersion,
+    };
   };
 
   const clearVersions = () => {

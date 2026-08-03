@@ -7,6 +7,7 @@ import PromptLibraryLayout from "../layouts/PromptLibraryLayout";
 
 import PromptLibraryProvider from "../state/PromptLibraryProvider";
 import usePromptLibraryContext from "../state/usePromptLibraryContext";
+import { useWorkflow } from "../../../state/WorkflowProvider";
 import PromptRepository from "../../studio/repository/PromptRepository";
 
 import FilterPanel from "../panels/FilterPanel";
@@ -24,6 +25,7 @@ export default function PromptLibrary() {
 function PromptLibraryContent() {
   const library = usePromptLibraryContext();
   const navigate = useNavigate();
+  const workflow = useWorkflow();
 
   const statistics = {
     total: library.templates.length,
@@ -52,7 +54,29 @@ function PromptLibraryContent() {
       <PageHeader
         title="Prompt Library"
         description="Enterprise Prompt Templates"
+        breadcrumbs={[{ label: "Home" }, { label: "Prompt Library" }]}
+        actions={<span className="text-sm text-slate-500">Press <strong>Ctrl+K</strong> to search</span>}
       />
+
+      {workflow.currentStep >= 7 ? (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm font-medium text-emerald-800">Workflow: Saved from Prompt Studio</div>
+              <div className="mt-1 text-xs text-emerald-700">The prompt was saved to your library via the enterprise workflow.</div>
+            </div>
+
+            <div>
+              <button
+                onClick={() => navigate("/studio", { state: { workflow: { step: workflow.currentStep } } })}
+                className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800"
+              >
+                Open in Studio
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <div className="rounded-xl border bg-white p-10 shadow-sm">
         <div className="text-center">

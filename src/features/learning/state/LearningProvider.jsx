@@ -36,7 +36,7 @@ export default function LearningProvider({ children }) {
     useState(saved.selectedSection ?? null);
 
   const [viewMode, setViewMode] = useState(
-    saved.viewMode ?? "paths"
+    saved.viewMode ?? "dashboard"
   );
 
   const [selectedPath, setSelectedPath] = useState(
@@ -59,6 +59,10 @@ export default function LearningProvider({ children }) {
     useState(
       saved.completedChallenges ?? []
     );
+  const [completedPracticeExercises, setCompletedPracticeExercises] =
+    useState(
+      saved.completedPracticeExercises ?? []
+    );
 
   useEffect(() => {
     localStorage.setItem(
@@ -72,6 +76,7 @@ export default function LearningProvider({ children }) {
         favorites,
         completedLessons,
         completedChallenges,
+        completedPracticeExercises,
       })
     );
   }, [
@@ -83,6 +88,7 @@ export default function LearningProvider({ children }) {
     favorites,
     completedLessons,
     completedChallenges,
+    completedPracticeExercises,
   ]);
 
   function toggleBookmark(id) {
@@ -111,6 +117,14 @@ export default function LearningProvider({ children }) {
 
   function completeChallenge(id) {
     setCompletedChallenges((previous) =>
+      previous.includes(id)
+        ? previous
+        : [...previous, id]
+    );
+  }
+
+  function completePracticeExercise(id) {
+    setCompletedPracticeExercises((previous) =>
       previous.includes(id)
         ? previous
         : [...previous, id]
@@ -149,6 +163,9 @@ export default function LearningProvider({ children }) {
 
       completedChallenges,
       completeChallenge,
+
+      completedPracticeExercises,
+      completePracticeExercise,
     }),
     [
       loading,
@@ -165,6 +182,7 @@ export default function LearningProvider({ children }) {
       favorites,
       completedLessons,
       completedChallenges,
+      completedPracticeExercises,
     ]
   );
 

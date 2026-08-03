@@ -1,5 +1,9 @@
 import useLearningContext from "../state/useLearningContext";
 import buildLearningPaths from "../utils/learningPaths";
+import { buildPracticeExercises } from "../utils/practiceMode";
+import buildLearningChallenges from "../utils/buildLearningChallenges";
+import { buildFrameworkExplorer } from "../utils/frameworkExplorer";
+import { buildTechniqueExplorer } from "../utils/techniqueExplorer";
 
 export default function useLearning() {
   const {
@@ -33,6 +37,9 @@ export default function useLearning() {
 
     completedChallenges,
     completeChallenge,
+
+    completedPracticeExercises,
+    completePracticeExercise,
   } = useLearningContext();
 
   const currentChapter =
@@ -58,8 +65,20 @@ export default function useLearning() {
     paths[0] ??
     null;
 
+  const practiceExercises = buildPracticeExercises(currentChapter);
+  const practiceExerciseCount = practiceExercises.length;
+  const practiceExerciseCompletedCount = completedPracticeExercises.length;
+  const challengeDefinitions = buildLearningChallenges(course);
+  const challengeTotalCount = challengeDefinitions.length;
+  const frameworkCount = buildFrameworkExplorer(course).length;
+  const techniqueCount = buildTechniqueExplorer(course).length;
+
   function openLessonWorkspace() {
     setViewMode("lesson");
+  }
+
+  function openDashboardWorkspace() {
+    setViewMode("dashboard");
   }
 
   function openPathsWorkspace() {
@@ -117,6 +136,7 @@ export default function useLearning() {
 
     viewMode,
     openLessonWorkspace,
+    openDashboardWorkspace,
     openPathsWorkspace,
     openChallengesWorkspace,
     openFrameworksWorkspace,
@@ -141,6 +161,15 @@ export default function useLearning() {
 
     completedChallenges,
     completeChallenge,
+
+    completedPracticeExercises,
+    completePracticeExercise,
+
+    practiceExerciseCount,
+    practiceExerciseCompletedCount,
+    challengeTotalCount,
+    frameworkCount,
+    techniqueCount,
 
     readingProgress,
   };
