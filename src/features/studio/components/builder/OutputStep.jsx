@@ -7,16 +7,11 @@ const formats = [
   "HTML",
 ];
 
-export default function OutputStep({
-  value,
-  onChange,
-}) {
+export default function OutputStep({ selected, custom, onSelect, onCustomChange }) {
   return (
     <div>
 
-      <h3 className="text-xl font-semibold">
-        Output Format
-      </h3>
+      <h3 className="text-xl font-semibold">Output Format</h3>
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
 
@@ -24,13 +19,9 @@ export default function OutputStep({
 
           <button
             key={format}
-            onClick={() =>
-              onChange(format)
-            }
+            onClick={() => onSelect(format)}
             className={`rounded-lg border p-4 ${
-              value === format
-                ? "border-blue-600 bg-blue-50"
-                : ""
+              selected === format ? "border-blue-600 bg-blue-50" : ""
             }`}
           >
             {format}
@@ -38,6 +29,17 @@ export default function OutputStep({
 
         ))}
 
+      </div>
+
+      <div className="mt-6">
+        <div className="mb-2 text-sm text-slate-500">Or Enter Your Own Output Format</div>
+        <input
+          type="text"
+          value={custom}
+          onChange={(e) => onCustomChange(e.target.value)}
+          className="w-full rounded-lg border p-3"
+          placeholder="Custom format (e.g. CSV, YAML)"
+        />
       </div>
 
     </div>

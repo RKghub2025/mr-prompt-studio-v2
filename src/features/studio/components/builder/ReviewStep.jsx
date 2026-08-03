@@ -13,37 +13,37 @@ export default function ReviewStep({
 
         <div>
           <strong>Goal</strong>
-          <p>{model.goal}</p>
+          <p>{model.customGoal || model.selectedGoal}</p>
         </div>
 
         <div>
           <strong>Role</strong>
-          <p>{model.role}</p>
+          <p>{model.customRole || model.selectedRole}</p>
         </div>
 
         <div>
           <strong>Context</strong>
-          <p>{model.context}</p>
+          <p>{model.customContext || model.selectedContext}</p>
         </div>
 
         <div>
           <strong>Audience</strong>
-          <p>{model.audience}</p>
+          <p>{model.customAudience || model.selectedAudience}</p>
         </div>
 
         <div>
           <strong>Task</strong>
-          <p>{model.task}</p>
+          <p>{model.customTask || model.selectedTask}</p>
         </div>
 
         <div>
           <strong>Constraints</strong>
-          <p>{model.constraints}</p>
+          <p>{model.customConstraints || model.selectedConstraints}</p>
         </div>
 
         <div>
           <strong>Output</strong>
-          <p>{model.output}</p>
+          <p>{model.customOutput || model.selectedOutput}</p>
         </div>
 
         {prompt ? (

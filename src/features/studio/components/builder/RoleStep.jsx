@@ -10,16 +10,11 @@ const roles = [
   "Prompt Engineer",
 ];
 
-export default function RoleStep({
-  value,
-  onChange,
-}) {
+export default function RoleStep({ selected, custom, onSelect, onCustomChange }) {
   return (
     <div>
 
-      <h3 className="text-xl font-semibold">
-        Choose an AI Role
-      </h3>
+      <h3 className="text-xl font-semibold">Choose an AI Role</h3>
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
 
@@ -27,13 +22,9 @@ export default function RoleStep({
 
           <button
             key={role}
-            onClick={() =>
-              onChange(role)
-            }
+            onClick={() => onSelect(role)}
             className={`rounded-lg border p-4 text-left ${
-              value === role
-                ? "border-blue-600 bg-blue-50"
-                : ""
+              selected === role ? "border-blue-600 bg-blue-50" : ""
             }`}
           >
             {role}
@@ -41,6 +32,17 @@ export default function RoleStep({
 
         ))}
 
+      </div>
+
+      <div className="mt-6">
+        <div className="mb-2 text-sm text-slate-500">Or Enter Your Own Role</div>
+        <input
+          type="text"
+          value={custom}
+          onChange={(e) => onCustomChange(e.target.value)}
+          className="w-full rounded-lg border p-3"
+          placeholder="Custom role (e.g. Data Governance Lead)"
+        />
       </div>
 
     </div>

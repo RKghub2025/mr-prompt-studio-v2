@@ -24,20 +24,24 @@ export default function PromptBuilder({ onGenerate }) {
   const [step, setStep] = useState(0);
 
   const [model, setModel] = useState({
-    goal: "",
-    audience: "",
-    role: "",
-    context: "",
-    task: "",
-    constraints: "",
-    output: "Markdown",
+    selectedGoal: "",
+    customGoal: "",
+    selectedAudience: "",
+    customAudience: "",
+    selectedRole: "",
+    customRole: "",
+    selectedContext: "",
+    customContext: "",
+    selectedTask: "",
+    customTask: "",
+    selectedConstraints: "",
+    customConstraints: "",
+    selectedOutput: "Markdown",
+    customOutput: "",
   });
 
   const update = (field, value) => {
-    setModel((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setModel((prev) => ({ ...prev, [field]: value }));
   };
 
   const next = () =>
@@ -48,16 +52,16 @@ export default function PromptBuilder({ onGenerate }) {
 
   const buildPrompt = () => {
     const sections = [
-      ["Role", model.role],
-      ["Audience", model.audience],
-      ["Goal", model.goal],
-      ["Context", model.context],
-      ["Task", model.task],
-      ["Constraints", model.constraints],
-      ["Output Format", model.output],
+      ["Role", model.customRole || model.selectedRole],
+      ["Audience", model.customAudience || model.selectedAudience],
+      ["Goal", model.customGoal || model.selectedGoal],
+      ["Context", model.customContext || model.selectedContext],
+      ["Task", model.customTask || model.selectedTask],
+      ["Constraints", model.customConstraints || model.selectedConstraints],
+      ["Output Format", model.customOutput || model.selectedOutput],
     ]
-      .filter(([, value]) => value.trim())
-      .map(([label, value]) => `# ${label}\n${value.trim()}`);
+      .filter(([, value]) => (value || "").toString().trim())
+      .map(([label, value]) => `# ${label}\n${value.toString().trim()}`);
 
     return [
       "You are an enterprise prompt engineer.",
@@ -69,9 +73,52 @@ export default function PromptBuilder({ onGenerate }) {
     ].join("\n");
   };
 
+ 
+
+  const stepValid = (s) => {
+    switch (s) {
+      case 0:
+        return (
+          (model.selectedGoal || "").toString().trim() ||
+          (model.customGoal || "").toString().trim()
+        );
+      case 1:
+        return (
+          (model.selectedAudience || "").toString().trim() ||
+          (model.customAudience || "").toString().trim()
+        );
+      case 2:
+        return (
+          (model.selectedRole || "").toString().trim() ||
+          (model.customRole || "").toString().trim()
+        );
+      case 3:
+        return (
+          (model.selectedContext || "").toString().trim() ||
+          (model.customContext || "").toString().trim()
+        );
+      case 4:
+        return (
+          (model.selectedTask || "").toString().trim() ||
+          (model.customTask || "").toString().trim()
+        );
+      case 5:
+        return (
+          (model.selectedOutput || "").toString().trim() ||
+          (model.customOutput || "").toString().trim()
+        );
+      case 6:
+        return (
+          (model.selectedConstraints || "").toString().trim() ||
+          (model.customConstraints || "").toString().trim()
+        );
+      default:
+        return true;
+    }
+  };
+
   const generate = () => {
     const prompt = buildPrompt();
-
     onGenerate(prompt);
   };
 
@@ -109,64 +156,64 @@ export default function PromptBuilder({ onGenerate }) {
 
         {step === 0 && (
           <GoalStep
-            value={model.goal}
-            onChange={(v) =>
-              update("goal", v)
-            }
+            selected={model.selectedGoal}
+            custom={model.customGoal}
+            onSelect={(v) => update("selectedGoal", v)}
+            onCustomChange={(v) => update("customGoal", v)}
           />
         )}
 
         {step === 1 && (
           <AudienceStep
-            value={model.audience}
-            onChange={(v) =>
-              update("audience", v)
-            }
+            selected={model.selectedAudience}
+            custom={model.customAudience}
+            onSelect={(v) => update("selectedAudience", v)}
+            onCustomChange={(v) => update("customAudience", v)}
           />
         )}
 
         {step === 2 && (
           <RoleStep
-            value={model.role}
-            onChange={(v) =>
-              update("role", v)
-            }
+            selected={model.selectedRole}
+            custom={model.customRole}
+            onSelect={(v) => update("selectedRole", v)}
+            onCustomChange={(v) => update("customRole", v)}
           />
         )}
 
         {step === 3 && (
           <ContextStep
-            value={model.context}
-            onChange={(v) =>
-              update("context", v)
-            }
+            selected={model.selectedContext}
+            custom={model.customContext}
+            onSelect={(v) => update("selectedContext", v)}
+            onCustomChange={(v) => update("customContext", v)}
           />
         )}
 
         {step === 4 && (
           <TaskStep
-            value={model.task}
-            onChange={(v) =>
-              update("task", v)
-            }
+            selected={model.selectedTask}
+            custom={model.customTask}
+            onSelect={(v) => update("selectedTask", v)}
+            onCustomChange={(v) => update("customTask", v)}
           />
         )}
 
         {step === 5 && (
           <OutputStep
-            value={model.output}
-            onChange={(v) =>
-              update("output", v)
-            }
+            selected={model.selectedOutput}
+            custom={model.customOutput}
+            onSelect={(v) => update("selectedOutput", v)}
+            onCustomChange={(v) => update("customOutput", v)}
           />
         )}
 
         {step === 6 && (
           <ConstraintsStep
-            value={model.constraints}
-            onChange={(v) =>
-              update("constraints", v)
-            }
+            selected={model.selectedConstraints}
+            custom={model.customConstraints}
+            onSelect={(v) => update("selectedConstraints", v)}
+            onCustomChange={(v) => update("customConstraints", v)}
           />
         )}
 
@@ -192,7 +239,8 @@ export default function PromptBuilder({ onGenerate }) {
         {step < 7 ? (
           <button
             onClick={next}
-            className="rounded-lg bg-blue-600 px-5 py-2 text-white"
+            disabled={!stepValid(step)}
+            className="rounded-lg bg-blue-600 px-5 py-2 text-white disabled:opacity-40"
           >
             Next
           </button>
