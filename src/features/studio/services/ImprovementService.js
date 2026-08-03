@@ -1,7 +1,6 @@
-import AIService from "../../ai/services/AIService";
+import RuntimeFactory from "../runtime/RuntimeFactory";
 import StorageService from "../../../core/services/StorageService";
 import defaultConfig from "../../ai/config/defaultConfig";
-import improvePromptTemplate from "../../ai/prompts/ImprovePrompt";
 
 export default class ImprovementService {
   static async improve(prompt) {
@@ -9,24 +8,24 @@ export default class ImprovementService {
       return "";
     }
 
-    // Load saved AI configuration
     const config =
       StorageService.get("ai-config") ||
       defaultConfig;
 
-    const ai = new AIService(config);
+    const runtime = RuntimeFactory.getRuntime(
+      config?.provider,
+      config
+    );
 
-    // Build system prompt
-    const systemPrompt =
-      improvePromptTemplate;
+    const response = await runtime.improvePrompt(prompt);
 
-    // Execute AI request
-    const response =
-      await ai.execute(
-        systemPrompt,
-        prompt
-      );
+    if (typeof response === "string") {
+      return response.trim() || prompt;
+    }
 
-    return response?.trim() || prompt;
+    return (
+      response?.improvedPrompt?.trim() ||
+      prompt
+    );
   }
 }

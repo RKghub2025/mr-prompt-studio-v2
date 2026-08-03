@@ -3,17 +3,27 @@ import OllamaRuntime from "./providers/OllamaRuntime";
 
 const providers = {
   mock: () => new MockRuntime(),
-  ollama: (cfg) => new OllamaRuntime(cfg),
+  ollama: (config) => new OllamaRuntime(config),
 };
 
 export function createRuntime(providerName = null, config = null) {
-  const name = providerName || (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_AI_PROVIDER) || "mock";
+  const runtimeName =
+    providerName ||
+    import.meta.env.VITE_AI_PROVIDER ||
+    "mock";
 
-  const factory = providers[name] || providers["mock"];
+  console.log("[RuntimeFactory] Selected runtime:", runtimeName);
+
+  const factory = providers[runtimeName] || providers.mock;
 
   return factory(config);
 }
 
+export function getRuntime(providerName = null, config = null) {
+  return createRuntime(providerName, config);
+}
+
 export default {
   createRuntime,
+  getRuntime,
 };

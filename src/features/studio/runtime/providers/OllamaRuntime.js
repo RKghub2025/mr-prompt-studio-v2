@@ -1,6 +1,7 @@
 import AIRuntime from "../AIRuntime";
-import OllamaProvider from "../../ai/providers/OllamaProvider";
-import defaultConfig from "../../ai/config/defaultConfig";
+import OllamaProvider from "../../../ai/providers/OllamaProvider";
+import defaultConfig from "../../../ai/config/defaultConfig";
+import improvePromptTemplate from "../../../ai/prompts/ImprovePrompt";
 
 export default class OllamaRuntime extends AIRuntime {
   constructor(config = null) {
@@ -10,9 +11,27 @@ export default class OllamaRuntime extends AIRuntime {
     this.provider = new OllamaProvider(this.config);
   }
 
-  async improvePrompt(_prompt) {
-    void _prompt;
-    throw new Error("Not implemented: improvePrompt via OllamaRuntime");
+  async improvePrompt(prompt) {
+    const text = prompt?.trim();
+
+    if (!text) {
+      return { improvedPrompt: "" };
+    }
+
+    const response = await this.provider.execute(
+      improvePromptTemplate,
+      text
+    );
+
+    const improvedPrompt =
+      typeof response === "string"
+        ? response.trim()
+        : "";
+
+    return {
+      improvedPrompt:
+        improvedPrompt || text,
+    };
   }
 
   async evaluatePrompt(_prompt) {
